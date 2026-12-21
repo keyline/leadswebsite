@@ -77,7 +77,6 @@ We Presently importing kitchen appliances from Malaysia and Manufactured Domesti
         <meta property="og:url" content="<?php echo base_url(); ?>">
 <?php endif; // end default fallback ?>
 <?php endif; // end !$rendered ?>
-<meta name="google-site-verification" content="X-xh8pYfKpcSQjzI8b6LmdYcxMxyjJ4IVQiJmmsfLAo" />
 <!-- Favicon icon -->
 <link rel="icon" href="<?php echo base_url(); ?>/uploads/<?php echo $site_setting->site_favicon; ?>" type="image/x-icon">
 <!-- Bootstrap CSS -->
