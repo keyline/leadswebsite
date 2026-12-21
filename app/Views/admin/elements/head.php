@@ -6,7 +6,6 @@
 <meta name="description" content="" />
 <meta name="keywords" content="">
 <meta name="author" content="Codedthemes" />
-<meta name="google-site-verification" content="X-xh8pYfKpcSQjzI8b6LmdYcxMxyjJ4IVQiJmmsfLAo" />
 				<!-- Favicon icon -->
 <link rel="icon" href="<?php echo base_url(); ?>/uploads/<?php echo $site_setting->site_favicon; ?>" type="image/x-icon">
 
