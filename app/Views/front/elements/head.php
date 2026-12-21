@@ -25,9 +25,9 @@ if (isset($specialMeta[$path])) {
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="google-site-verification" content="X-xh8pYfKpcSQjzI8b6LmdYcxMxyjJ4IVQiJmmsfLAo" />
     <title><?= htmlspecialchars($specialMeta[$path]['title'], ENT_QUOTES, 'UTF-8'); ?></title>
     <meta name="description" content="<?= htmlspecialchars($specialMeta[$path]['description'], ENT_QUOTES, 'UTF-8'); ?>">
+    <meta name="google-site-verification" content="X-xh8pYfKpcSQjzI8b6LmdYcxMxyjJ4IVQiJmmsfLAo" />
 <?php } ?>
 
 <?php if (!$rendered): ?>
