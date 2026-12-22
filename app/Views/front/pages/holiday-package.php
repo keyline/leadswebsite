@@ -134,7 +134,7 @@
 
                     </div>
 
-                <? endforeach ?>
+                <?php endforeach ?>
 
 
 
