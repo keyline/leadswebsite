@@ -21,6 +21,13 @@ class Sitemap extends Controller
             $urls[$baseUrl . $path] = null;
         }
 
+        $priorities = [];
+        foreach (require APPPATH . 'Config/SitemapUrls.php' as [$path, $lastmod, $priority]) {
+            $url = $baseUrl . $path;
+            $urls[$url] = $lastmod;
+            $priorities[$url] = $priority;
+        }
+
         foreach ($this->publishedPages() as $page) {
             $slug = trim((string) ($page['slug'] ?? ''));
             if ($slug === '') {
@@ -35,7 +42,8 @@ class Sitemap extends Controller
                     $lastmod = date('Y-m-d', $timestamp);
                 }
             }
-            $urls[$baseUrl . $page['prefix'] . rawurlencode($slug)] = $lastmod;
+            $url = $baseUrl . $page['prefix'] . rawurlencode($slug);
+            $urls[$url] = $lastmod ?? ($urls[$url] ?? null);
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
@@ -44,6 +52,9 @@ class Sitemap extends Controller
             $xml .= '  <url><loc>' . htmlspecialchars($url, ENT_XML1 | ENT_QUOTES, 'UTF-8') . '</loc>';
             if ($lastmod !== null) {
                 $xml .= '<lastmod>' . $lastmod . '</lastmod>';
+            }
+            if (isset($priorities[$url])) {
+                $xml .= '<priority>' . $priorities[$url] . '</priority>';
             }
             $xml .= "</url>\n";
         }

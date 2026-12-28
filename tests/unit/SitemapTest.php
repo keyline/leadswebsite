@@ -35,6 +35,15 @@ class SitemapTest extends CIUnitTestCase
             }
         }
         $this->assertContains($base, $locations);
+        foreach (require APPPATH . 'Config/SitemapUrls.php' as [$path, $lastmod, $priority]) {
+            $this->assertContains($base . $path, $locations);
+            foreach ($xml->url as $entry) {
+                if ((string) $entry->loc === $base . $path) {
+                    $this->assertSame($lastmod, (string) $entry->lastmod);
+                    $this->assertSame($priority, (string) $entry->priority);
+                }
+            }
+        }
         $this->assertContains($base . 'product-details/sample%20%26%20product', $locations);
         $this->assertCount(count(array_unique($locations)), $locations);
         $this->assertNotContains($base . 'page/', $locations);
