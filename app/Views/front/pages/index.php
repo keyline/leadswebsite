@@ -38,7 +38,7 @@ if ($popupType === 'image' || $popupType === 'video') {
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 <?php endif; ?>
-                <?php 
+                <?php
                 // echo $popup_settings->popup_type;
                   if(isset($popup_settings) && $popup_settings->popup_type == 'form'){
                 ?>
@@ -71,11 +71,11 @@ if ($popupType === 'image' || $popupType === 'video') {
                             </div>
                             <div class="input_holder">
                                 <div class="text">
-                                    <i class="fa fa-globe"></i>                                    
+                                    <i class="fa fa-globe"></i>
                                     <input type="text" name="address" class="form-control" id="address" placeholder="Address *" required>
                                 </div>
                                 <p class="text-danger ms-4 error" id="address-error"><?= session('errors.address') ?? '' ?></p>
-                            </div>                            
+                            </div>
                             <div class="input_holder">
                                 <input type="hidden" name="recaptcha_token" id="recaptcha_token">
 
@@ -84,34 +84,34 @@ if ($popupType === 'image' || $popupType === 'video') {
                             </div>
                         </form>
                     </div>
-                </div> 
-                <?php } else if(isset($popup_settings) && $popup_settings->popup_type == 'image' && !empty($popup_settings->image_path)) { 
+                </div>
+                <?php } else if(isset($popup_settings) && $popup_settings->popup_type == 'image' && !empty($popup_settings->image_path)) {
                     $imagePath = base_url('uploads/popup/'.$popup_settings->image_path);
                 ?>
                 <div class="offer_popup_holder">
                       <img src="<?= $imagePath ?>" style="width:100%;" alt="Popup Image" />
-                </div>   
-                <?php } else if(isset($popup_settings) && $popup_settings->popup_type == 'video' && !empty($popup_settings->video_path)) { 
+                </div>
+                <?php } else if(isset($popup_settings) && $popup_settings->popup_type == 'video' && !empty($popup_settings->video_path)) {
                     $videoPath = base_url('uploads/popup/'.$popup_settings->video_path);
                 ?>
                 <div class="offer_popup_holder">
                       <video src="<?= $videoPath ?>" style="width:100%;" autoplay muted loop controls >
                       </video>
                 </div>
-                <?php } else if(isset($popup_settings) && $popup_settings->popup_type == 'youtube_url' && !empty($popup_settings->youtube_url)) { 
+                <?php } else if(isset($popup_settings) && $popup_settings->popup_type == 'youtube_url' && !empty($popup_settings->youtube_url)) {
                     // Extract YouTube video ID from URL
-                    function getYoutubeId($url) { 
+                    function getYoutubeId($url) {
                                                   if (preg_match('/v=([^&]+)/', $url, $match)) { return $match[1];}
                                                   if (preg_match('/youtu\.be\/([^?]+)/', $url, $match)) { return $match[1]; }
                                                     return null;
                                                 }
-                    $videoId = getYoutubeId($popup_settings->youtube_url);                            
+                    $videoId = getYoutubeId($popup_settings->youtube_url);
                     $youtubeVideoID = "https://www.youtube.com/embed/".htmlspecialchars($videoId);
                 ?>
 
                   <div class="offer_popup_holder">
                     <?php if($videoId != null){ ?>
-                    <iframe class="embed-responsive-item" src="<?= $youtubeVideoID ?>?autoplay=1&mute=1" 
+                    <iframe class="embed-responsive-item" src="<?= $youtubeVideoID ?>?autoplay=1&mute=1"
                      allow="autoplay; encrypted-media"
                         style="width:100%; height: 400px;"
                         allowfullscreen></iframe>
@@ -293,8 +293,8 @@ if ($popupType === 'image' || $popupType === 'video') {
                                     class="img-fluid">
                             </a>
                         </div>
-                        
-                        
+
+
                     </div>
 
 
@@ -445,7 +445,7 @@ if ($popupType === 'image' || $popupType === 'video') {
                             </a>
                         </div>
                         </a>
-                        
+
                     </div>
                         <!--all product-->
                         <div class="carousel-item">
@@ -482,11 +482,11 @@ if ($popupType === 'image' || $popupType === 'video') {
                                     class="img-fluid">
                             </a>
                         </div>
-                        
-                        <!-- Mobile Slider Arrows --> 
-                        <button class="mobile-carousel-control mobile-carousel-prev" type="button" data-bs-target="#tt-home-carousel" data-bs-slide="prev" aria-label="Previous slide"> <span>‹</span> 
-                        </button> 
-                        <button class="mobile-carousel-control mobile-carousel-next" type="button" data-bs-target="#tt-home-carousel" data-bs-slide="next" aria-label="Next slide"> <span>›</span> 
+
+                        <!-- Mobile Slider Arrows -->
+                        <button class="mobile-carousel-control mobile-carousel-prev" type="button" data-bs-target="#tt-home-carousel" data-bs-slide="prev" aria-label="Previous slide"> <span>‹</span>
+                        </button>
+                        <button class="mobile-carousel-control mobile-carousel-next" type="button" data-bs-target="#tt-home-carousel" data-bs-slide="next" aria-label="Next slide"> <span>›</span>
                         </button>
 
                         <div class="carousel-indicators">
@@ -504,7 +504,7 @@ if ($popupType === 'image' || $popupType === 'video') {
                                 <h4>Kitchen Chimney</h4>
                             </div>
                         </button>
-                        
+
                         <button type="button" data-bs-target="#tt-home-carousel" data-bs-slide-to="2"
                             aria-label="Slide 2" class="thumb_inner">
                             <div>
@@ -551,7 +551,7 @@ if ($popupType === 'image' || $popupType === 'video') {
                                 <button class="nav-link <?= $key == 0 ? 'active' : '' ?>" id="<?= $row->id ?>-tab" data-bs-toggle="pill"
                                     data-bs-target="#<?= $row->id ?>" type="button" role="tab" aria-controls="<?= $row->id ?>"
                                     aria-selected="<?= $key == 0 ? 'true' : 'false' ?>">
-                                    <img src="<?= base_url('/uploads/product/' . $row->icon) ?>" class="img-fluid home_product_cat_icon" />
+                                    <img loading="lazy" decoding="async" src="<?= base_url('/uploads/product/' . $row->icon) ?>" class="img-fluid home_product_cat_icon" />
                                     <p><?= $row->name; ?></p>
                                 </button>
                             </li>
@@ -566,7 +566,7 @@ if ($popupType === 'image' || $popupType === 'video') {
                 <div class="home_product_tab_content_box" data-aos="fade-down" data-aos-duration="1000">
                     <?php
                     // Determine the active category
-                    $activeCategory = $product_category[$key]; // Assuming the first category is active 
+                    $activeCategory = $product_category[$key]; // Assuming the first category is active
                     // pr($activeCategory);
                     // die;
                     ?>
@@ -596,26 +596,26 @@ if ($popupType === 'image' || $popupType === 'video') {
                                                         <div class="swiper productimgswiper" id="mySwiperId">
                                                             <div class="swiper-wrapper">
                                                                 <?php $productID = $product->id;
-                                                                //  Show video slide AFTER all images                                                                   
+                                                                //  Show video slide AFTER all images
                                                                 $sql1 = "SELECT * FROM `product_others_image` WHERE `product_id` = '$productID' and `published` = '1'";
                                                                 $others_images = $db->query($sql1)->getResult();
                                                                 foreach ($others_images as $others_image) { ?>
                                                                     <div class="swiper-slide">
                                                                         <div class="product_info">
-                                                                            <img src="<?= base_url('/uploads/product/' . $others_image->image_file) ?>" alt="" class="img-fluid">                                                                            
+                                                                            <img loading="lazy" decoding="async" src="<?= base_url('/uploads/product/' . $others_image->image_file) ?>" alt="" class="img-fluid">
                                                                             <h4><?= $product->product_title ?></h4>
                                                                             <?php
                                                                             $content_title        = json_decode($product->content_title);
                                                                             $content_description  = json_decode($product->content_description);
                                                                             ?>
                                                                             <p><?= $content_title[0] ?> : <?= $content_description[0] ?></p>
-                                                                        </div>                                                                        
+                                                                        </div>
                                                                     </div>
-                                                                <?php }  
+                                                                <?php }
                                                                     if($product->isvideoupload == 'true' && $product->video_file != '') { ?>
                                                                     <div class="swiper-slide">
                                                                         <div class="product_info">
-                                                                            <video width="100%" autoplay muted loop controls>
+                                                                            <video preload="none" width="100%" muted loop controls>
                                                                                 <source src="<?= base_url('/uploads/product/' . $product->video_file) ?>" type="video/mp4">
                                                                             </video>
                                                                             <h4><?= $product->product_title ?></h4>
@@ -629,9 +629,9 @@ if ($popupType === 'image' || $popupType === 'video') {
                                                                     <?php } elseif(!empty($product->video_code)) { ?>
                                                                         <div class="swiper-slide">
                                                                             <div class="product_info">
-                                                                                <iframe class="img-fluid" src="https://www.youtube.com/embed/<?= $product->video_code ?>?autoplay=1&mute=1" 
-                                                                                    title="YouTube video player" frameborder="0" 
-                                                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                                                                <iframe loading="lazy" class="img-fluid" src="https://www.youtube.com/embed/<?= $product->video_code ?>?autoplay=1&mute=1"
+                                                                                    title="YouTube video player" frameborder="0"
+                                                                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                                                                     allowfullscreen>
                                                                                 </iframe>
                                                                                 <h4><?= $product->product_title ?></h4>
@@ -642,26 +642,26 @@ if ($popupType === 'image' || $popupType === 'video') {
                                                                                 <p><?= $content_title[0] ?> : <?= $content_description[0] ?></p>
                                                                             </div>
                                                                         </div>
-                                                                    <?php } ?>                                                               
+                                                                    <?php } ?>
                                                                 </div>
                                                             <div class="swiper-pagination"></div>
                                                         </div>
                                                         <?php if (count(json_decode($product->warrenty_section))) { ?>
                                                             <div class="other_info_box">
                                                                 <ul class="d-flex justify-content-center">
-                                                                    <?php foreach (json_decode($product->warrenty_section) as $warrenty_section) { 
+                                                                    <?php foreach (json_decode($product->warrenty_section) as $warrenty_section) {
                                                                         $sql1 = "SELECT * FROM `warrenty_section` WHERE `id` = '$warrenty_section' and `published` != '3'";
                                                                         $warrentySections = $db->query($sql1)->getResult();
-                                                                        // pr($warrentySections); 
+                                                                        // pr($warrentySections);
                                                                         foreach($warrentySections as $warrentySection)   {?>
                                                                         <li>
-                                                                            <img src="<?=base_url('/uploads/warrenty_section/'.$warrentySection->warrenty_section_icon)?>" alt="icon" class="img-fluid">
+                                                                            <img loading="lazy" decoding="async" src="<?=base_url('/uploads/warrenty_section/'.$warrentySection->warrenty_section_icon)?>" alt="icon" class="img-fluid">
                                                                             <!-- ?php if ($warrenty_section == "warrenty") {  ?>
-                                                                                <img src="?= base_url('public/') ?>/assets/img/warenty.svg" alt="" class="img-fluid">
+                                                                                <img loading="lazy" decoding="async" src="?= base_url('public/') ?>/assets/img/warenty.svg" alt="" class="img-fluid">
                                                                             ?php } else if ($warrenty_section == "motion_sensor") { ?>
-                                                                                <img src="?= base_url('public/') ?>/assets/img/hand.svg" alt="" class="img-fluid">
+                                                                                <img loading="lazy" decoding="async" src="?= base_url('public/') ?>/assets/img/hand.svg" alt="" class="img-fluid">
                                                                             ?php } else if ($warrenty_section == "isa_technology") { ?>
-                                                                                <img src="?= base_url('public/') ?>/assets/img/isa.svg" alt="" class="img-fluid">
+                                                                                <img loading="lazy" decoding="async" src="?= base_url('public/') ?>/assets/img/isa.svg" alt="" class="img-fluid">
                                                                             ?php } ?> -->
                                                                         </li>
                                                                     <?php }  }?>
@@ -701,44 +701,44 @@ if ($popupType === 'image' || $popupType === 'video') {
     <div class="container">
         <div class="row">
             <div class="col-md-10">
-                
+
                 <div class="about_info" data-aos="fade-down" data-aos-duration="1000">
                  <div class="video_box">
-                            <?php if(isset($home_page_video_settings) && $home_page_video_settings->content_type == 'video' && !empty($home_page_video_settings->video_path)) { 
+                            <?php if(isset($home_page_video_settings) && $home_page_video_settings->content_type == 'video' && !empty($home_page_video_settings->video_path)) {
                                 $videoPath = base_url('uploads/home_page_video/'.$home_page_video_settings->video_path);
                             ?>
-                                    <video controls width="100%" height="300">
+                                    <video preload="none" controls width="100%" height="300">
                                         <source src="<?= $videoPath ?>" type="video/mp4">
                                     </video>
-                            <?php } else if(isset($home_page_video_settings) && $home_page_video_settings->content_type == 'youtube_url' && !empty($home_page_video_settings->youtube_url)) { 
+                            <?php } else if(isset($home_page_video_settings) && $home_page_video_settings->content_type == 'youtube_url' && !empty($home_page_video_settings->youtube_url)) {
                                 // Extract YouTube video ID from URL (for server upload please comment this function for stop duplicate issue)
-                                function getYoutubeIdForAbout($url) { 
+                                function getYoutubeIdForAbout($url) {
                                                             if (preg_match('/v=([^&]+)/', $url, $match)) { return $match[1];}
                                                             if (preg_match('/youtu\.be\/([^?]+)/', $url, $match)) { return $match[1]; }
                                                                 return null;
                                                             }
-                                $videoId = getYoutubeIdForAbout($home_page_video_settings->youtube_url);                            
+                                $videoId = getYoutubeIdForAbout($home_page_video_settings->youtube_url);
                                 $youtubeVideoID = "https://www.youtube.com/embed/".htmlspecialchars($videoId);
                             ?>
 
                                 <?php if($videoId != null){ ?>
-                                   <iframe width="100%" height="300" src="<?= $youtubeVideoID ?>" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                   <iframe loading="lazy" width="100%" height="300" src="<?= $youtubeVideoID ?>" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                                 <?php }?>
                             <?php } ?>
-                        <!-- <video controls autoplay>
+                        <!-- <video preload="none" controls>
                             <source src="</?= base_url('public/') ?>/assets/img/test.mp4" type="video/mp4">
                         </video> -->
-                        <!-- <iframe width="100%" height="300" src="https://www.youtube.com/embed/oN9eLn-kg1w?si=fpIYx0IRef0GRPOK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+                        <!-- <iframe loading="lazy" width="100%" height="300" src="https://www.youtube.com/embed/oN9eLn-kg1w?si=fpIYx0IRef0GRPOK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
                     </div>
                     <div class="about_content">
                         <p>LEADSS is the Brand Name of Leads Overseas Pvt. Ltd. AN ISO 9001:2008 Certified company, established in 2002. Company has gained excellent reputation within a very short period.</p>
                         <p class="mt-3">We Presently importing kitchen appliances from Malaysia and Manufactured Domestic and commercial water purification system with reputed High quality imported spare..</p>
-                        <div class="head_after_roationlogo2 d-sm-none mt-4"><img src="<?= base_url('public/assets/img/') ?>/after-logo.webp" alt="logo"></div>
+                        <div class="head_after_roationlogo2 d-sm-none mt-4"><img loading="lazy" decoding="async" src="<?= base_url('public/assets/img/') ?>/after-logo.webp" alt="logo"></div>
                     </div>
                     <div class="about_more_box">
                         <a href="<?= base_url('about') ?>">
                             <h4>About</h4>
-                            <p>MORE <img src="<?= base_url('public/') ?>/assets/img/arrow-long.webp" alt="" class="img-fluid long-arrow"></p>
+                            <p>MORE <img loading="lazy" decoding="async" src="<?= base_url('public/') ?>/assets/img/arrow-long.webp" alt="" class="img-fluid long-arrow"></p>
                         </a>
                     </div>
                 </div>
@@ -770,7 +770,7 @@ if ($popupType === 'image' || $popupType === 'video') {
     <div class="text-line">Meets</div>
     <div class="text-line">Style</div>
     <!--<div class="video-container">-->
-    <!--    <iframe src="https://www.youtube.com/embed/UfIITDxhRJE?si=DbWBdXW3v739DMBJ?rel=0"-->
+    <!--    <iframe loading="lazy" src="https://www.youtube.com/embed/UfIITDxhRJE?si=DbWBdXW3v739DMBJ?rel=0"-->
     <!--        title="YouTube video player"-->
     <!--        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"-->
     <!--        allowfullscreen>-->
@@ -791,53 +791,53 @@ if ($popupType === 'image' || $popupType === 'video') {
                 <div class="about_info d-block" data-aos="fade-down" data-aos-duration="1000">
                     <div class="row">
                         <div class="col-md-6">
-                           <?php if(isset($products_video_settings) && $products_video_settings->content_type1 == 'video' && !empty($products_video_settings->video_path1)){ 
+                           <?php if(isset($products_video_settings) && $products_video_settings->content_type1 == 'video' && !empty($products_video_settings->video_path1)){
                                   $videoPathForCont1 = base_url('uploads/products_video/'.$products_video_settings->video_path1);
                             ?>
-                                    <video controls width="100%" height="315" style="background: #000;">
+                                    <video preload="none" controls width="100%" height="315" style="background: #000;">
                                         <source src="<?= $videoPathForCont1 ?>" type="video/mp4">
                                     </video>
 
-                           <?php } else if(isset($products_video_settings) && $products_video_settings->content_type1 == 'youtube_url' && !empty($products_video_settings->youtube_url1)) { 
-                                function getYoutubeIdForCont1($url) { 
+                           <?php } else if(isset($products_video_settings) && $products_video_settings->content_type1 == 'youtube_url' && !empty($products_video_settings->youtube_url1)) {
+                                function getYoutubeIdForCont1($url) {
                                                             if (preg_match('/v=([^&]+)/', $url, $match)) { return $match[1];}
                                                             if (preg_match('/youtu\.be\/([^?]+)/', $url, $match)) { return $match[1]; }
                                                                 return null;
                                                             }
-                                $videoIdForCont1 = getYoutubeIdForCont1($products_video_settings->youtube_url1);                            
+                                $videoIdForCont1 = getYoutubeIdForCont1($products_video_settings->youtube_url1);
                                 $youtubeVideoIDForCont1 = "https://www.youtube.com/embed/".htmlspecialchars($videoIdForCont1);
                             ?>
-                                 <!-- <iframe width="100%" height="315" src="https://www.youtube.com/embed/PX9XNfsm4s8?si=WIFPY2br91YHCOnL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
-                                 <iframe width="100%" height="315" src="<?= $youtubeVideoIDForCont1 ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                 <!-- <iframe loading="lazy" width="100%" height="315" src="https://www.youtube.com/embed/PX9XNfsm4s8?si=WIFPY2br91YHCOnL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+                                 <iframe loading="lazy" width="100%" height="315" src="<?= $youtubeVideoIDForCont1 ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                            <?php } ?>
                         </div>
                         <div class="col-md-6">
-                            <?php if(isset($products_video_settings) && $products_video_settings->content_type2 == 'video' && !empty($products_video_settings->video_path2)){ 
+                            <?php if(isset($products_video_settings) && $products_video_settings->content_type2 == 'video' && !empty($products_video_settings->video_path2)){
                                   $videoPathForCont2 = base_url('uploads/products_video/'.$products_video_settings->video_path2);
                             ?>
-                                    <video controls autoplay width="100%" height="315">
+                                    <video preload="none" controls width="100%" height="315">
                                         <source src="<?= $videoPathForCont2 ?>" type="video/mp4">
                                     </video>
 
-                           <?php } else if(isset($products_video_settings) && $products_video_settings->content_type2 == 'youtube_url' && !empty($products_video_settings->youtube_url2)) { 
-                                function getYoutubeIdForCont2($url) { 
+                           <?php } else if(isset($products_video_settings) && $products_video_settings->content_type2 == 'youtube_url' && !empty($products_video_settings->youtube_url2)) {
+                                function getYoutubeIdForCont2($url) {
                                                             if (preg_match('/v=([^&]+)/', $url, $match)) { return $match[1];}
                                                             if (preg_match('/youtu\.be\/([^?]+)/', $url, $match)) { return $match[1]; }
                                                                 return null;
                                                             }
-                                $videoIdForCont2 = getYoutubeIdForCont2($products_video_settings->youtube_url2);                            
+                                $videoIdForCont2 = getYoutubeIdForCont2($products_video_settings->youtube_url2);
                                 $youtubeVideoIDForCont2 = "https://www.youtube.com/embed/".htmlspecialchars($videoIdForCont2);
                             ?>
-                                 <!-- <iframe width="100%" height="315" src="https://www.youtube.com/embed/UfIITDxhRJE?si=Qevm7DtfVGwvvyK3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
-                                 <iframe width="100%" height="315" src="<?= $youtubeVideoIDForCont2 ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                                 <!-- <iframe loading="lazy" width="100%" height="315" src="https://www.youtube.com/embed/UfIITDxhRJE?si=Qevm7DtfVGwvvyK3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> -->
+                                 <iframe loading="lazy" width="100%" height="315" src="<?= $youtubeVideoIDForCont2 ?>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                            <?php } ?>
                         </div>
                     </div>
-                    
+
                     <div class="about_more_box">
                         <a href="javascript: void(0)">
                             <h4>Products</h4>
-                            <p>Video <img src="<?= base_url('public/') ?>/assets/img/arrow-long.webp" alt="" class="img-fluid long-arrow"></p>
+                            <p>Video <img loading="lazy" decoding="async" src="<?= base_url('public/') ?>/assets/img/arrow-long.webp" alt="" class="img-fluid long-arrow"></p>
                         </a>
                     </div>
                 </div>
@@ -891,12 +891,12 @@ $award_poster    = $award_video_id ? 'https://img.youtube.com/vi/' . htmlspecial
 
                 <div class="awards_video_box" data-aos="fade-up" data-aos-duration="1000">
                     <?php if ($award_type == 'video') { ?>
-                        <video controls muted playsinline class="awards_video">
+                        <video preload="none" controls muted playsinline class="awards_video">
                             <source src="<?= $award_video_file ?>" type="video/mp4">
                         </video>
                     <?php } else if ($award_video_id != null) { ?>
                         <div class="awards_video_facade" data-award-embed="<?= $award_embed_url ?>">
-                            <img src="<?= $award_poster ?>" alt="LEADSS at the International Glory Award 2026" class="img-fluid awards_poster"
+                            <img loading="lazy" decoding="async" src="<?= $award_poster ?>" alt="LEADSS at the International Glory Award 2026" class="img-fluid awards_poster"
                                 onerror="this.onerror=null;this.src='https://img.youtube.com/vi/<?= htmlspecialchars($award_video_id) ?>/hqdefault.jpg';">
                             <button type="button" class="awards_play_btn" aria-label="Play awards video">
                                 <i class="fa fa-play"></i>
@@ -909,12 +909,12 @@ $award_poster    = $award_video_id ? 'https://img.youtube.com/vi/' . htmlspecial
                     <?php if ($award_type == 'youtube_url' && $award_video_id != null) { ?>
                         <a href="<?= htmlspecialchars($award_youtube_url) ?>" target="_blank" rel="noopener" class="home_banner_btn awards_btn">
                             Watch Video
-                            <img src="<?= base_url('public/') ?>/assets/img/arrow-long.webp" alt="" class="img-fluid long-arrow">
+                            <img loading="lazy" decoding="async" src="<?= base_url('public/') ?>/assets/img/arrow-long.webp" alt="" class="img-fluid long-arrow">
                         </a>
                     <?php } else { ?>
                         <a href="javascript: void(0)" class="home_banner_btn awards_btn">
                             Watch Video
-                            <img src="<?= base_url('public/') ?>/assets/img/arrow-long.webp" alt="" class="img-fluid long-arrow">
+                            <img loading="lazy" decoding="async" src="<?= base_url('public/') ?>/assets/img/arrow-long.webp" alt="" class="img-fluid long-arrow">
                         </a>
                     <?php } ?>
                 </div>

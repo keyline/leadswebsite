@@ -93,7 +93,7 @@ We Presently importing kitchen appliances from Malaysia and Manufactured Domesti
 <!------------OWL------------>
 <link rel="stylesheet" href="<?= base_url('public/assets/') ?>/owl/owl3.css">
 <link rel="stylesheet" href="<?= base_url('public/assets/') ?>/css/animate.min.css" />
-<link href="https://trendytheme.net/demo/69multi/69/assets/css/animate.css" rel="stylesheet">
+<!-- Animation styles are already provided by the local animate.min.css above. -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
