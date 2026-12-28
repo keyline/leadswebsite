@@ -61,6 +61,7 @@ $routes->setAutoRoute(false);
 // route since we don't have to scan directories.
 
 $routes->get('/', 'Frontend::index');
+$routes->get('sitemap.xml', 'Sitemap::index');
 
 $routes->get('distributorship-opportunity', 'Landing::index');
 $routes->post('distributorship-opportunity/submit', 'Landing::submit', ['filter' => 'csrf']);
