@@ -286,7 +286,7 @@ if ($row) {
 <?= $this->section('scripts') ?>
 <script>
     $(document).ready(function() {
-        var maxField = 10; //Input fields increment limitation
+        var maxField = 20; //Input fields increment limitation
         var addButton = $('.add_button1'); //Add button selector
         var wrapper = $('.field_wrapper1'); //Input field wrapper
         var fieldHTML = `<div class="row">
