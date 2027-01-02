@@ -468,7 +468,7 @@ if ($popupType === 'image' || $popupType === 'video') {
                                 <button class="nav-link <?= $key == 0 ? 'active' : '' ?>" id="<?= $row->id ?>-tab" data-bs-toggle="pill"
                                     data-bs-target="#<?= $row->id ?>" type="button" role="tab" aria-controls="<?= $row->id ?>"
                                     aria-selected="<?= $key == 0 ? 'true' : 'false' ?>">
-                                    <img loading="lazy" decoding="async" src="<?= base_url('/uploads/product/' . $row->icon) ?>" class="img-fluid home_product_cat_icon" />
+                                    <img loading="lazy" alt="<?= $row->name ?>" decoding="async" src="<?= base_url('/uploads/product/' . $row->icon) ?>" class="img-fluid home_product_cat_icon" />
                                     <p><?= $row->name; ?></p>
                                 </button>
                             </li>
