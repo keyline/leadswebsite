@@ -417,7 +417,7 @@ if ($popupType === 'image' || $popupType === 'video') {
                         <button type="button" data-bs-target="#tt-home-carousel" data-bs-slide-to="0"
                             aria-label="Slide 0" class="active thumb_inner">
                             <div>
-                                <img src="<?= base_url('public/') ?>/assets/img/bulet_ai_icon.png" />
+                                <img alt="ai enabled Chimney" src="<?= base_url('public/') ?>/assets/img/bulet_ai_icon.png" />
                                 <h4>ai enabled Chimney</h4>
                             </div>
                         </button>
@@ -432,14 +432,14 @@ if ($popupType === 'image' || $popupType === 'video') {
                         <button type="button" data-bs-target="#tt-home-carousel" data-bs-slide-to="2"
                             aria-label="Slide 2" class="thumb_inner">
                             <div>
-                                <img src="<?= base_url('public/') ?>/assets/img/banner_icon2.png" />
+                                <img alt="RO Water Purifier" src="<?= base_url('public/') ?>/assets/img/banner_icon2.png" />
                                 <h4>RO Water Purifier</h4>
                             </div>
                         </button>
                         <button type="button" data-bs-target="#tt-home-carousel" data-bs-slide-to="3" class="thumb_inner"
                             aria-current="true" aria-label="Slide 3">
                             <div>
-                                <img src="<?= base_url('public/') ?>/assets/img/all_products.svg" />
+                                <img alt="All Products" src="<?= base_url('public/') ?>/assets/img/all_products.svg" />
                                 <h4>All Products</h4>
                             </div>
                         </button>
