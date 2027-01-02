@@ -424,7 +424,7 @@ if ($popupType === 'image' || $popupType === 'video') {
                         <button type="button" data-bs-target="#tt-home-carousel" data-bs-slide-to="1" class="thumb_inner"
                             aria-current="true" aria-label="Slide 1">
                             <div>
-                                <img src="<?= base_url('public/') ?>/assets/img/banner_icon1.png" />
+                                <img alt="Kitchen Chimney" src="<?= base_url('public/') ?>/assets/img/banner_icon1.png" />
                                 <h4>Kitchen Chimney</h4>
                             </div>
                         </button>
